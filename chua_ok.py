@@ -185,11 +185,11 @@ class MultiAssetTradingBot:
                 self.logger.info(f"{symbol} 检测到加仓，重置最高盈利和档位。")
                 continue  # 跳出当前循环，进入下一个仓位检测
 
-            # 计算盈亏
+            # 计算盈亏（考虑杠杆）
             if side == 'long':
-                profit_pct = (current_price - entry_price) / entry_price * 100
+                profit_pct = (current_price - entry_price) / entry_price * 100 * self.leverage
             elif side == 'short':
-                profit_pct = (entry_price - current_price) / entry_price * 100
+                profit_pct = (entry_price - current_price) / entry_price * 100 * self.leverage
             else:
                 continue
 
